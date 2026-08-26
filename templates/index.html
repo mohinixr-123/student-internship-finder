@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>InternFinder - Skill Assessment</title>
+    <style>
+        body { font-family: sans-serif; background-color: #f3f4f8; margin: 0; padding: 0; }
+        .navbar { background-color: #5c54ec; color: white; padding: 18px; text-align: center; font-weight: bold; font-size: 22px; }
+        .hero { text-align: center; margin: 40px 0 20px 0; }
+        .hero h1 { font-size: 30px; color: #1e293b; }
+        .hero p { color: #64748b; font-size: 16px; }
+        .cards-container { display: flex; justify-content: center; gap: 25px; flex-wrap: wrap; margin-top: 30px; padding: 0 20px; }
+        .card { background: white; padding: 30px; border-radius: 14px; width: 260px; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.06); border: 1px solid #e2e8f0; }
+        .card h3 { color: #5c54ec; font-size: 22px; margin-bottom: 15px; }
+        .card p { margin: 10px 0; color: #475569; font-size: 15px; }
+        .quiz-btn { display: inline-block; background-color: #5c54ec; color: white; text-decoration: none; padding: 12px 20px; border-radius: 8px; font-weight: bold; margin-top: 15px; }
+        .quiz-btn:hover { background-color: #4338ca; }
+    </style>
+</head>
+<body>
+    <div class="navbar">🎓 InternFinder</div>
+    <div class="hero">
+        <h1>🚀 Choose Your Domain & Take Assessment</h1>
+        <p>Select a domain to test your technical skills and unlock your internship match score.</p>
+    </div>
+
+    <div class="cards-container">
+        {% for key, role in roles.items() %}
+        <div class="card">
+            <h3>{{ role.title }}</h3>
+            <p>🏢 {{ role.company }}</p>
+            <p>📍 {{ role.location }}</p>
+            <p>💰 {{ role.stipend }}</p>
+            <a href="/quiz/{{ key }}" class="quiz-btn">Take Assessment 🚀</a>
+        </div>
+        {% endfor %}
+    </div>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Assessment Result</title>
+    <style>
+        body { font-family: sans-serif; background: #f3f4f8; margin: 0; padding: 20px; }
+        .container { max-width: 650px; margin: 20px auto; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); }
+        .header { text-align: center; background: #eef2ff; padding: 25px; border-radius: 10px; border: 1px solid #c7d2fe; }
+        .score { font-size: 36px; font-weight: bold; color: #4338ca; margin: 10px 0; }
+        .review-item { margin: 15px 0; padding: 12px; border-radius: 8px; text-align: left; }
+        .correct { background: #ecfdf5; border: 1px solid #a7f3d0; }
+        .wrong { background: #fef2f2; border: 1px solid #fecaca; }
+        .btn { display: inline-block; background: #5c54ec; color: white; text-decoration: none; padding: 10px 20px; border-radius: 6px; font-weight: bold; margin-top: 15px; border: none; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h2>🎯 {{ role_info.title }} Qualification Result</h2>
+            <div class="score">{{ percentage }}% Match Score</div>
+            <p>You answered <strong>{{ score }} out of {{ total }}</strong> questions correctly.</p>
+
+            {% if percentage >= 60 %}
+                <p style="color: #059669; font-weight: bold;">🎉 Congratulations! You qualify for this role.</p>
+                <button class="btn" onclick="alert('Application Submitted Successfully!')">Apply Now 🚀</button>
+            {% else %}
+                <p style="color: #dc2626; font-weight: bold;">⚠️ Minimum 60% required to qualify for this role.</p>
+            {% endif %}
+        </div>
+
+        <h3>📋 Performance Breakdown</h3>
+        {% for item in review %}
+            <div class="review-item {% if item.is_correct %}correct{% else %}wrong{% endif %}">
+                <p><strong>{{ item.question }}</strong></p>
+                <p>Your Answer: {{ item.user_answer }} 
+                    {% if item.is_correct %}✅{% else %}❌{% endif %}
+                </p>
+                {% if not item.is_correct %}
+                    <p style="color: #059669;"><strong>Correct Answer:</strong> {{ item.correct_answer }}</p>
+                {% endif %}
+            </div>
+        {% endfor %}
+
+        <div style="text-align: center; margin-top: 20px;">
+            <a href="/" class="btn" style="background: #475569;">Back to Roles 🔄</a>
+        </div>
+    </div>
+</body>
+</html>
